@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Jacob | Courseware Portfolio</title>
+<style>
+:root{color-scheme:light;--ink:#182c2e;--muted:#405956;--accent:#145348;--paper:#f4f4eb;--line:#b7c9bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+.wrap{width:min(70rem,calc(100% - 2rem));margin:auto}
+header{background:#153d36;color:#fff;padding:1.25rem 0 3.5rem}
+nav,.links{display:flex;gap:1rem;flex-wrap:wrap}
+nav a,header a{color:#e0f5e6}
+h1,h2,h3,legend{line-height:1.2}
+h1{font:700 clamp(2.6rem,7vw,5.3rem)/1.02 Georgia,serif;margin:2.4rem 0 .8rem}
+h2{font:700 clamp(1.9rem,4vw,3rem)/1.12 Georgia,serif;margin:.3rem 0 1rem}
+p{max-width:68ch}
+section{padding:2.5rem 0;border-bottom:1px solid var(--line)}
+.label{color:var(--accent);font-weight:700;letter-spacing:.055em;text-transform:uppercase;font-size:.78rem}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,2rem)}
+aside p,article p{color:var(--muted)}
+fieldset{padding:0;border:0;margin:1rem 0;min-width:0}
+legend{font-weight:750;margin-bottom:.7rem}
+.choice{display:flex;gap:.65rem;align-items:baseline;padding:.65rem;border:1px solid var(--line);margin-bottom:.45rem;border-radius:.5rem;cursor:pointer}
+.choice:has(:checked){background:#e1f1e8;border-color:var(--accent)}
+button{font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:white;border:2px solid var(--accent);border-radius:.5rem;padding:.5rem .85rem;margin:0 .35rem .4rem 0}
+button.secondary{background:white;color:var(--accent)}
+:focus-visible{outline:3px solid #a74a00;outline-offset:4px}
+header :focus-visible{outline-color:#f9cb7b}
+.feedback:not(:empty){background:#e6f0eb;border-left:4px solid var(--accent);padding:.75rem;margin:.75rem 0}
+a{color:var(--accent);text-underline-offset:.2em}
+footer{padding:1.5rem 0 2.5rem}
+.skip{position:absolute;left:.75rem;top:.5rem;transform:translateY(-160%);background:white;padding:.5rem;color:var(--ink)}
+.skip:focus{transform:none}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<nav aria-label="Portfolio"><a href="#sample">Interactive sample</a><a href="#experience">Selected experience</a><a href="#contact">Contact</a></nav>
+<h1>Justin Jacob</h1>
+<p>Front-end developer and digital designer in Niagara Falls, Ontario. I build responsive web interfaces, reusable components, and tools that help people complete complex tasks.</p>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section id="sample">
+<p class="label">Courseware work sample</p>
+<h2>Make a course page easier to use</h2>
+<p>Practise two decisions you can apply before publishing an online course page. By the end, you’ll be able to write meaningful link text and choose a sensible heading level.</p>
+<div class="grid">
+<div class="card">
+<noscript><p>Enable JavaScript to try this interactive lesson.</p></noscript>
+<form id="lesson" hidden>
+<p id="progress"></p>
+<h3 id="step" tabindex="-1"></h3>
+<p id="scenario"></p>
+<fieldset><legend id="question"></legend><div id="choices"></div></fieldset>
+<p id="feedback" class="feedback" role="status"></p>
+<button id="check">Check answer</button>
+<button type="button" id="next" hidden>Continue</button>
+<button type="button" class="secondary" id="restart">Restart lesson</button>
+</form>
+</div>
+<aside class="card" aria-labelledby="notes">
+<h3 id="notes">Development notes</h3>
+<p>This original practice prototype uses HTML5, CSS3, JavaScript and JSON. It’s designed for instructors and course authors new to accessible content.</p>
+<p>Each scenario connects a publishing decision to an immediate explanation. Learners can change their answer and retry before continuing.</p>
+<p>Native form controls, visible focus, a live feedback region and a single-column mobile layout support different ways of using the lesson.</p>
+<p>The demo runs in a browser. To use it in an LMS, first verify script permissions, hosting options and keyboard behaviour in the target course environment.</p>
+</aside>
+</div>
+</section>
+<section id="experience">
+<h2>Selected experience</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))">
+<article class="card"><p class="label">Edjus Technologies · 2025–2026</p><h3>Client-facing web and digital projects</h3><p>Clarified project requirements with clients, explained technical options, and coordinated delivery priorities. Diagnosed browser and application issues and prepared guidance clients could refer to after a discussion.</p></article>
+<article class="card"><p class="label">QBurst Technologies · UNIQLO</p><h3>Multi-region e-commerce administration</h3><p>Led front-end development for a platform supporting 27 European regions. Worked with UI/UX designers, built reusable React components, integrated REST APIs, and used Jest and cross-browser testing to support releases.</p></article>
+</div>
+</section>
+</main>
+<footer class="wrap" id="contact"><h2>Contact</h2><div class="links"><a href="mailto:justinjacob349@gmail.com">justinjacob349@gmail.com</a><a href="https://www.linkedin.com/in/justinjacob349/">LinkedIn</a><a href="https://github.com/Justin-Jacob">GitHub</a></div></footer>
+<script type="application/json" id="lesson-data">
+[
+  {
+    "title": "Describe the link destination",
+    "scenario": "You’re adding a link to the checklist learners should review before submitting their assignment.",
+    "question": "Which link text best identifies the destination?",
+    "choices": ["Click here", "Assignment submission checklist", "More information"],
+    "answer": 1,
+    "correct": "Correct. The link identifies the checklist even when someone reads it outside the surrounding paragraph.",
+    "retry": "Try again. Choose the label that names the resource learners will open."
+  },
+  {
+    "title": "Give the section a heading",
+    "scenario": "The course page title uses Heading 1. You’re adding a new top-level section called Submitting your assignment.",
+    "question": "How should you mark up the section title?",
+    "choices": ["A bold paragraph", "Heading 3", "Heading 2"],
+    "answer": 2,
+    "correct": "Correct. Heading 2 marks a section under the page title and makes the structure available to assistive technology.",
+    "retry": "Try again. The section is directly below the Heading 1 page title. Choose the next heading level."
+  }
+]
+</script>
+<script>
+const steps = JSON.parse(document.querySelector('#lesson-data').textContent);
+const lesson = document.querySelector('#lesson');
+const progress = document.querySelector('#progress');
+const heading = document.querySelector('#step');
+const scenario = document.querySelector('#scenario');
+const question = document.querySelector('#question');
+const choices = document.querySelector('#choices');
+const feedback = document.querySelector('#feedback');
+const check = document.querySelector('#check');
+const next = document.querySelector('#next');
+const fields = lesson.querySelector('fieldset');
+let current = 0;
+let solved = false;
+
+function renderStep(moveFocus) {
+  const step = steps[current];
+  solved = false;
+  fields.hidden = !step;
+  fields.disabled = false;
+  check.hidden = !step;
+  next.hidden = true;
+  feedback.textContent = '';
+  choices.replaceChildren();
+  progress.textContent = step ? 'Scenario ' + (current + 1) + ' of ' + steps.length : 'Lesson complete';
+  heading.textContent = step ? step.title : 'Apply what you practised';
+  scenario.textContent = step ? step.scenario : 'Before publishing your next course page, read each link out of context and check that headings follow the page structure.';
+  if (step) {
+    question.textContent = step.question;
+    next.textContent = current === steps.length - 1 ? 'Finish lesson' : 'Next scenario';
+    step.choices.forEach((option, index) => {
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      label.className = 'choice';
+      radio.type = 'radio';
+      radio.name = 'answer';
+      radio.value = index;
+      label.append(radio, document.createTextNode(option));
+      choices.append(label);
+    });
+  }
+  if (moveFocus) heading.focus();
+}
+
+lesson.addEventListener('submit', event => {
+  event.preventDefault();
+  if (solved || current >= steps.length) return;
+  const selection = new FormData(lesson).get('answer');
+  if (selection === null) {
+    feedback.textContent = 'Choose an answer before checking.';
+    choices.querySelector('input').focus();
+    return;
+  }
+  const step = steps[current];
+  solved = Number(selection) === step.answer;
+  feedback.textContent = solved ? step.correct : step.retry;
+  if (solved) {
+    fields.disabled = true;
+    next.hidden = false;
+    next.focus();
+    check.hidden = true;
+  }
+});
+next.addEventListener('click', () => {
+  if (!solved) return;
+  current += 1;
+  renderStep(true);
+});
+document.querySelector('#restart').addEventListener('click', () => {
+  current = 0;
+  renderStep(true);
+});
+renderStep(false);
+lesson.hidden = false;
+</script>
+</body>
+</html>
